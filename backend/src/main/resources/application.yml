@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/lugares}
+    username: ${SPRING_DATASOURCE_USERNAME:lugares}
+    password: ${SPRING_DATASOURCE_PASSWORD:lugares}
+  flyway:
+    enabled: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:local-dev-jwt-secret-key-32bytes!}
+    expiration: 12h
